@@ -3,319 +3,330 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ravinder Kunchala — DevOps & Cloud Engineer building automated, resilient, and cost-efficient AWS infrastructure." />
+  <meta name="description" content="Ravinder Kunchala — DevOps & Cloud Engineer." />
   <title>Ravinder Kunchala — DevOps & Cloud Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="dark">
-  <!-- Subtle Film Grain Overlay -->
-  <div class="grain" aria-hidden="true"></div>
+<body>
+  <!-- Subtle Noise Grain -->
+  <div class="noise-layer" aria-hidden="true"></div>
 
-  <!-- Minimal Top Header -->
-  <header class="site-header">
-    <a class="brand" href="#top">Ravinder Kunchala</a>
-
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#top" class="roll-link" data-text="Home"><span>Home</span></a>
-      <a href="#work" class="roll-link" data-text="Work"><span>Work</span></a>
-      <a href="#capabilities" class="roll-link" data-text="Capabilities"><span>Capabilities</span></a>
-      <a href="#about" class="roll-link" data-text="About"><span>About</span></a>
-      <a href="#contact" class="roll-link" data-text="Contact"><span>Contact</span></a>
+  <!-- CODEOFSAGAR SIGNATURE FLOATING PILL NAVBAR -->
+  <header class="floating-nav-wrap">
+    <nav class="floating-pill" aria-label="Primary">
+      <a href="#top" class="pill-brand">RK<span class="dot">.</span></a>
+      <div class="pill-links">
+        <a href="#top" class="roll-link" data-text="Home"><span>Home</span></a>
+        <a href="#work" class="roll-link" data-text="Work"><span>Work</span></a>
+        <a href="#services" class="roll-link" data-text="Services"><span>Services</span></a>
+        <a href="#about" class="roll-link" data-text="About"><span>About</span></a>
+      </div>
+      <a href="#contact" class="pill-cta">Let's talk <span>↗</span></a>
     </nav>
-
-    <div class="header-right">
-      <span class="status-pill"><span class="pulse"></span> Open for roles</span>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐</button>
-    </div>
   </header>
 
   <main id="top">
-    <!-- HERO WITH REAL-TIME 3D SHADER / TOPOLOGY CANVAS -->
+    <!-- 1. HERO WITH 3D IRIDESCENT FLOATING SCULPTURE -->
     <section class="hero">
-      <canvas id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-overlay"></div>
+      <canvas id="webglHero" aria-hidden="true"></canvas>
 
-      <div class="container hero-content">
-        <div class="hero-meta reveal">
-          <span>DEVOPS & CLOUD ENGINEER</span>
-          <span>HYDERABAD, IN · <span id="liveClock">GMT +5:30</span></span>
+      <div class="container hero-grid">
+        <div class="hero-top-bar reveal">
+          <span class="badge"><span class="live-dot"></span> AVAILABLE FOR DEVOPS & CLOUD</span>
+          <span class="mono-tag">HYDERABAD · <span id="heroTime">GMT +5:30</span></span>
         </div>
 
-        <h1 class="hero-title reveal">
-          Infrastructure<br>
-          that scales<br>
-          <span class="accent-italic">without drama.</span>
+        <h1 class="hero-display reveal">
+          Ravinder<br>
+          <span class="serif-italic">Kunchala</span>
         </h1>
 
-        <div class="hero-footer reveal">
-          <p class="hero-sub">
-            I design, automate, and harden AWS & Kubernetes platforms—turning fragile manual deployments into measurable, self-healing systems.
+        <div class="hero-bottom-bar reveal">
+          <p class="hero-lead">
+            DevOps & Cloud Engineer turning infrastructure bottlenecks into automated, resilient, and cost-controlled AWS systems.
           </p>
-          <div class="hero-cta-group">
-            <a href="#work" class="btn-solid">Selected Work <span>↗</span></a>
-            <a href="mailto:kunchalaravinder93@gmail.com" class="btn-outline">kunchalaravinder93@gmail.com</a>
+          <div class="hero-actions">
+            <a href="#work" class="btn-white">Explore work <span>↓</span></a>
+            <a href="mailto:kunchalaravinder93@gmail.com" class="btn-glass">kunchalaravinder93@gmail.com</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INFINITE TECHNICAL MARQUEE -->
-    <section class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <span>AWS ARCHITECTURE · TERRAFORM · KUBERNETES · CI/CD PIPELINES · DEVSECOPS · FINOPS COST OPTIMISATION · LINUX INTERNALS · OBSERVABILITY ·&nbsp;</span>
-        <span>AWS ARCHITECTURE · TERRAFORM · KUBERNETES · CI/CD PIPELINES · DEVSECOPS · FINOPS COST OPTIMISATION · LINUX INTERNALS · OBSERVABILITY ·&nbsp;</span>
-      </div>
-    </section>
-
-    <!-- SELECTED WORK (CASE-STUDY EDITORIAL LAYOUT) -->
+    <!-- 2. ASYMMETRIC FLOATING WORK SHOWCASE (CODEOFSAGAR CARD GALLERY) -->
     <section id="work" class="section container">
-      <div class="section-head reveal">
-        <span class="mono-label">01 / SELECTED WORK</span>
-        <h2>Engineering problems,<br>measured outcomes.</h2>
+      <div class="section-header reveal">
+        <span class="eyebrow-mono">( 01 ) SELECTED WORK</span>
+        <h2>Infrastructure built for<br><span class="serif-italic">real production load.</span></h2>
       </div>
 
-      <div class="work-list">
-        <!-- Project 01 -->
-        <article class="work-item reveal">
-          <div class="work-meta">
-            <span class="work-num">01</span>
-            <span class="work-cat">AWS · GAME INFRASTRUCTURE</span>
-          </div>
-          <div class="work-body">
-            <div class="work-title-row">
-              <h3>Multiplayer Game Infrastructure</h3>
-              <span class="work-year">1,000 CCU ARCHITECTURE</span>
+      <div class="showcase-grid">
+        <!-- Card 01 (Wide Featured) -->
+        <article class="showcase-card span-7 reveal">
+          <div class="card-visual visual-game">
+            <div class="visual-hud">
+              <span>AWS EC2 · AUTO SCALING</span>
+              <span>1,000 CCU TARGET</span>
             </div>
-            <p class="work-desc">
-              Architected and benchmarked self-hosted Photon Fusion servers on AWS for a 4v4 Unity multiplayer title. Profiled vCPU, RAM, and network saturation under concurrent room loads to engineer deterministic Auto Scaling policies.
-            </p>
-            <div class="work-challenge-grid">
-              <div>
-                <span class="mini-label">CHALLENGE</span>
-                <p>Prevent tick-rate degradation during sudden player spikes without over-provisioning idle EC2 compute.</p>
+            <div class="visual-metric-big">4v4<span>Photon Fusion</span></div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span>01 / GAME INFRASTRUCTURE</span>
+              <span>AWS · LINUX · UNITY</span>
+            </div>
+            <h3>Multiplayer Game Infrastructure</h3>
+            <p>Benchmarked self-hosted Photon Fusion servers on AWS—profiling vCPU, RAM, and burst thresholds across concurrent game rooms to design deterministic Auto Scaling tiers.</p>
+          </div>
+        </article>
+
+        <!-- Card 02 (Offset Right) -->
+        <article class="showcase-card span-5 offset-top reveal">
+          <div class="card-visual visual-finops">
+            <div class="visual-hud">
+              <span>AWS FINOPS AUDIT</span>
+              <span>COST REDUCTION</span>
+            </div>
+            <div class="visual-metric-big">~35–40%<span>Savings Identified*</span></div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span>02 / COST OPTIMISATION</span>
+              <span>SPOT · SAVINGS PLANS</span>
+            </div>
+            <h3>AWS Cloud Cost Optimisation</h3>
+            <p>Right-sized over-provisioned compute, introduced Spot & Savings Plan coverage, and automated idle resource cleanup. <small>*Workload-dependent estimate.</small></p>
+          </div>
+        </article>
+
+        <!-- Card 03 (Offset Left) -->
+        <article class="showcase-card span-5 reveal">
+          <div class="card-visual visual-secops">
+            <div class="visual-hud">
+              <span>JENKINS · SONARQUBE · ZAP</span>
+              <span>ZERO-TRUST CI/CD</span>
+            </div>
+            <div class="visual-metric-big">CI/CD<span>DevSecOps</span></div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span>03 / AUTOMATED SECURITY</span>
+              <span>DOCKER · OWASP ZAP</span>
+            </div>
+            <h3>Automated DevSecOps Platform</h3>
+            <p>Embedded static code quality gates, container scanning, and dynamic OWASP ZAP security audits directly into automated release pipelines.</p>
+          </div>
+        </article>
+
+        <!-- Card 04 (Wide Right) -->
+        <article class="showcase-card span-7 offset-top reveal">
+          <div class="card-visual visual-hackathon">
+            <div class="visual-hud">
+              <span>NARESH IT HACKATHON</span>
+              <span>🥈 2ND PLACE WINNER</span>
+            </div>
+            <div class="visual-metric-big">What’s Next<span>Career Engine</span></div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span>04 / FULL STACK PLATFORM</span>
+              <div class="card-links">
+                <a href="https://careertownvercel.vercel.app/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+                <a href="https://lnkd.in/p/dzs9gPXF" target="_blank" rel="noreferrer">Post ↗</a>
               </div>
-              <div>
-                <span class="mini-label">SOLUTION</span>
-                <p>Benchmarked sustained CPU burst limits, mapped room-per-vCPU thresholds, and modeled 1,000 CCU scaling tiers.</p>
-              </div>
             </div>
-            <div class="chip-row">
-              <span>AWS EC2</span><span>Auto Scaling</span><span>Linux</span><span>Photon Fusion</span><span>Unity</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 02 -->
-        <article class="work-item reveal">
-          <div class="work-meta">
-            <span class="work-num">02</span>
-            <span class="work-cat">FINOPS · CLOUD COST</span>
-          </div>
-          <div class="work-body">
-            <div class="work-title-row">
-              <h3>AWS Cost Optimisation Audit</h3>
-              <span class="work-metric">~35–40% Savings Identified*</span>
-            </div>
-            <p class="work-desc">
-              Audited compute, storage, and scheduling utilisation patterns to eliminate idle spend via EC2 right-sizing, Spot instance mixing, Savings Plans, and automated off-hours resource cleanup.
-            </p>
-            <div class="chip-row">
-              <span>AWS Cost Explorer</span><span>EC2 Spot</span><span>Savings Plans</span><span>CloudWatch</span><span>FinOps</span>
-            </div>
-            <small class="footnote">*Workload-dependent estimate; validated against actual usage and billing metrics.</small>
-          </div>
-        </article>
-
-        <!-- Project 03 -->
-        <article class="work-item reveal">
-          <div class="work-meta">
-            <span class="work-num">03</span>
-            <span class="work-cat">DEVSECOPS · CI/CD</span>
-          </div>
-          <div class="work-body">
-            <div class="work-title-row">
-              <h3>Automated DevSecOps Platform</h3>
-              <span class="work-year">SHIFT-LEFT SECURITY</span>
-            </div>
-            <p class="work-desc">
-              Built an end-to-end delivery pipeline enforcing static code analysis, container image hardening, and dynamic vulnerability scanning before production promotion.
-            </p>
-            <div class="chip-row">
-              <span>Jenkins</span><span>Docker</span><span>SonarQube</span><span>OWASP ZAP</span><span>GitHub Actions</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 04 -->
-        <article class="work-item reveal">
-          <div class="work-meta">
-            <span class="work-num">04</span>
-            <span class="work-cat">FULL STACK · HACKATHON WINNER</span>
-          </div>
-          <div class="work-body">
-            <div class="work-title-row">
-              <h3>What’s Next — Career Decision Engine</h3>
-              <span class="work-metric">🥈 2nd Place · Naresh IT</span>
-            </div>
-            <p class="work-desc">
-              Interactive career guidance platform helping students after 10th and 12th navigate academic streams, entrance exams, required skills, and career roadmaps.
-            </p>
-            <div class="work-links-row">
-              <a href="https://careertownvercel.vercel.app/" target="_blank" rel="noreferrer" class="inline-cta">Visit live demo ↗</a>
-              <a href="https://lnkd.in/p/dzs9gPXF" target="_blank" rel="noreferrer" class="inline-cta muted">Hackathon showcase ↗</a>
-            </div>
+            <h3>What’s Next — Career Decision Engine</h3>
+            <p>Interactive career guidance engine helping students after 10th and 12th explore academic streams, entrance exams, and skill roadmaps.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- CAPABILITIES ("SPECIFIC, NOT VAGUE" NUMBERED ACCORDION/GRID) -->
-    <section id="capabilities" class="section container">
-      <div class="section-head reveal">
-        <span class="mono-label">02 / CAPABILITIES</span>
-        <h2>Specific, not vague.</h2>
-      </div>
-
-      <div class="cap-grid">
-        <div class="cap-card reveal">
-          <span class="cap-step">01</span>
-          <h3>Cloud & Infrastructure</h3>
-          <p>Multi-AZ AWS architectures designed around high availability, least-privilege IAM, private VPC networking, and predictable unit economics.</p>
-          <div class="cap-stack">AWS · EC2 · VPC · IAM · Route 53 · RDS · ALB · Auto Scaling</div>
-        </div>
-
-        <div class="cap-card reveal">
-          <span class="cap-step">02</span>
-          <h3>DevOps & IaC Automation</h3>
-          <p>Zero-touch provisioning and repeatable CI/CD pipelines so infrastructure changes are versioned, peer-reviewed, and reversible.</p>
-          <div class="cap-stack">Terraform · CloudFormation · Ansible · Jenkins · GitHub Actions · GitLab CI · Bash</div>
-        </div>
-
-        <div class="cap-card reveal">
-          <span class="cap-step">03</span>
-          <h3>Kubernetes & Containers</h3>
-          <p>Production workload orchestration on EKS—covering RBAC, StatefulSets, persistent storage, and GitOps continuous delivery.</p>
-          <div class="cap-stack">Kubernetes · EKS · Docker · ArgoCD · RBAC · PV/PVC · StatefulSets</div>
-        </div>
-
-        <div class="cap-card reveal">
-          <span class="cap-step">04</span>
-          <h3>Observability & SRE</h3>
-          <p>Actionable alerting, centralized log pipelines, and Linux kernel/network troubleshooting to cut Mean Time to Recovery (MTTR).</p>
-          <div class="cap-stack">Prometheus · Grafana · CloudWatch · Datadog · ELK/EFK · Splunk · Linux</div>
+    <!-- 3. FULL-BLEED LIME STATEMENT BAND (CODEOFSAGAR SIGNATURE CONTRAST BLOCK) -->
+    <section class="lime-band reveal">
+      <div class="container lime-inner">
+        <span class="lime-tag">ENGINEERING PHILOSOPHY</span>
+        <h2>
+          Measure first. Automate what repeats. Keep <span class="serif-italic">cloud spend</span> predictable and systems boringly reliable.
+        </h2>
+        <div class="lime-stats">
+          <div><strong>6+ Yrs</strong><span>Enterprise & Cloud Ops</span></div>
+          <div><strong>AWS · K8s</strong><span>IaC & Container Platforms</span></div>
+          <div><strong>24/7 SRE</strong><span>Observability & Incident Response</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT, EXPERIENCE TIMELINE & CERTIFICATIONS -->
+    <!-- 4. INTERACTIVE ACCORDION SERVICES ("SPECIFIC, NOT VAGUE.") -->
+    <section id="services" class="section container">
+      <div class="section-header reveal">
+        <span class="eyebrow-mono">( 02 ) CAPABILITIES</span>
+        <h2>Specific, <span class="serif-italic">not vague.</span></h2>
+      </div>
+
+      <div class="accordion-list">
+        <div class="acc-item active reveal">
+          <button class="acc-trigger" type="button">
+            <span class="acc-num">01</span>
+            <span class="acc-title">Cloud & AWS Architecture</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel">
+            <p>Designing fault-tolerant, multi-AZ AWS environments with private VPC topologies, least-privilege IAM, ALB routing, RDS, and deterministic Auto Scaling.</p>
+            <div class="acc-tags"><span>AWS</span><span>EC2</span><span>VPC</span><span>IAM</span><span>Route 53</span><span>RDS</span><span>ALB</span><span>Auto Scaling</span></div>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-trigger" type="button">
+            <span class="acc-num">02</span>
+            <span class="acc-title">DevOps & Infrastructure as Code</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel">
+            <p>Replacing manual console clicks with version-controlled Terraform, CloudFormation, Ansible playbooks, and zero-downtime CI/CD delivery pipelines.</p>
+            <div class="acc-tags"><span>Terraform</span><span>CloudFormation</span><span>Ansible</span><span>Jenkins</span><span>GitHub Actions</span><span>GitLab CI</span><span>Bash</span></div>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-trigger" type="button">
+            <span class="acc-num">03</span>
+            <span class="acc-title">Kubernetes & Container Platforms</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel">
+            <p>Production EKS cluster operations covering RBAC policies, StatefulSets, persistent storage volumes, container hardening, and ArgoCD GitOps workflows.</p>
+            <div class="acc-tags"><span>Kubernetes</span><span>EKS</span><span>Docker</span><span>ArgoCD</span><span>RBAC</span><span>PV / PVC</span><span>StatefulSets</span></div>
+          </div>
+        </div>
+
+        <div class="acc-item reveal">
+          <button class="acc-trigger" type="button">
+            <span class="acc-num">04</span>
+            <span class="acc-title">Observability & Production SRE</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel">
+            <p>Deep Linux troubleshooting, high-signal Prometheus/Grafana dashboards, centralized logging, and root-cause incident resolution.</p>
+            <div class="acc-tags"><span>Prometheus</span><span>Grafana</span><span>CloudWatch</span><span>Datadog</span><span>ELK / EFK</span><span>Splunk</span><span>Linux</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE, CERTIFICATIONS & WRITING -->
     <section id="about" class="section container">
-      <div class="section-head reveal">
-        <span class="mono-label">03 / EXPERIENCE & CREDENTIALS</span>
-        <h2>Measure first.<br>Automate what repeats.</h2>
+      <div class="section-header reveal">
+        <span class="eyebrow-mono">( 03 ) BACKGROUND & CREDENTIALS</span>
+        <h2>Where I’ve <span class="serif-italic">shipped & operated.</span></h2>
       </div>
 
-      <div class="about-split">
-        <div class="about-bio reveal">
-          <p>
-            Based in <strong>Hyderabad, India</strong> (open to remote & relocation), I’ve spent over 6 years across enterprise operations, cloud engineering, and independent DevOps consulting.
-          </p>
-          <p>
-            I also write practical infrastructure guides on <a href="https://devops-for-beginners.blogspot.com/" target="_blank" rel="noreferrer" class="text-link">DevOps for Beginners ↗</a> to help engineers master Linux, AWS, and troubleshooting fundamentals.
-          </p>
-
-          <div class="certs-box">
-            <span class="mini-label">VERIFIED HANDS-ON LABS · KODEKLOUD</span>
-            <ul class="cert-list">
-              <li>
-                <a href="https://lnkd.in/p/d4Grt5w9" target="_blank" rel="noreferrer">
-                  <span>100 Days of Cloud — AWS</span><span>↗</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://lnkd.in/p/dBZ6SZa8" target="_blank" rel="noreferrer">
-                  <span>Build Your Own Video Streaming Platform on AWS (S3 & HLS)</span><span>↗</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/ravinder-kunchala-71661b183/" target="_blank" rel="noreferrer">
-                  <span>Real-Time Serverless Chat App (Lambda, WebSockets, DynamoDB)</span><span>↗</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline reveal">
-          <div class="tl-row">
-            <span class="tl-date">JAN 2024 — PRESENT</span>
+      <div class="exp-layout">
+        <div class="exp-timeline reveal">
+          <div class="exp-row">
+            <span class="exp-period">JAN 2024 — PRESENT</span>
             <div>
-              <h4>Freelance DevOps & Cloud Consultant</h4>
-              <p>AWS architecture, CI/CD automation, Linux hardening, FinOps cost optimisation & production support.</p>
+              <h3>Freelance DevOps & Cloud Consultant</h3>
+              <p>Cloud infrastructure · CI/CD · Linux · AWS cost optimisation · Monitoring · Production support</p>
             </div>
           </div>
-
-          <div class="tl-row">
-            <span class="tl-date">DEC 2022 — JAN 2024</span>
+          <div class="exp-row">
+            <span class="exp-period">DEC 2022 — JAN 2024</span>
             <div>
-              <h4>Cloud & DevOps Engineer · Wipro</h4>
-              <p>AWS infrastructure management, Jenkins & GitHub Actions pipelines, Docker, DR drills & monitoring.</p>
+              <h3>Cloud & DevOps Engineer · Wipro</h3>
+              <p>AWS infrastructure · Jenkins / GitHub Actions · Docker · Linux · Automation · Monitoring · DR</p>
             </div>
           </div>
-
-          <div class="tl-row">
-            <span class="tl-date">MAY 2021 — SEP 2022</span>
+          <div class="exp-row">
+            <span class="exp-period">MAY 2021 — SEP 2022</span>
             <div>
-              <h4>Cloud Engineer · Concentrix</h4>
-              <p>Cloud infrastructure operations, release automation, and high-availability production environments.</p>
+              <h3>Cloud Engineer · Concentrix</h3>
+              <p>Cloud and infrastructure operations · deployment support · automation · production environments</p>
             </div>
           </div>
-
-          <div class="tl-row">
-            <span class="tl-date">APR 2017 — AUG 2018</span>
+          <div class="exp-row">
+            <span class="exp-period">APR 2017 — AUG 2018</span>
             <div>
-              <h4>Senior Associate · Wipro</h4>
-              <p>Enterprise technical support, root-cause diagnostics, and SLA-driven incident resolution.</p>
+              <h3>Senior Associate · Wipro</h3>
+              <p>Technical support · issue resolution · enterprise operations · production-focused support</p>
             </div>
           </div>
         </div>
+
+        <aside class="creds-column reveal">
+          <div class="cred-box">
+            <span class="eyebrow-mono">KODEKLOUD CERTIFICATIONS</span>
+            <a href="https://lnkd.in/p/d4Grt5w9" target="_blank" rel="noreferrer" class="cred-link">
+              <span>100 Days of Cloud — AWS</span><span>↗</span>
+            </a>
+            <a href="https://lnkd.in/p/dBZ6SZa8" target="_blank" rel="noreferrer" class="cred-link">
+              <span>Build Your Own Video Streaming Platform on AWS</span><span>↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ravinder-kunchala-71661b183/" target="_blank" rel="noreferrer" class="cred-link">
+              <span>Build a Real-Time Serverless Chat App</span><span>↗</span>
+            </a>
+          </div>
+
+          <div class="cred-box blog-box">
+            <span class="eyebrow-mono">TECHNICAL WRITING</span>
+            <h4>DevOps for Beginners</h4>
+            <p>Practical notes and troubleshooting guides on AWS, Linux, and cloud infrastructure.</p>
+            <a href="https://devops-for-beginners.blogspot.com/" target="_blank" rel="noreferrer" class="btn-glass small">Read blog ↗</a>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- CONVERSION FOOTER CTA (CODEOFSAGAR SIGNATURE CLOSER) -->
-    <section id="contact" class="section container contact-section">
-      <div class="contact-card reveal">
-        <span class="mono-label">STILL SCROLLING? GOOD SIGN.</span>
-        <h2>Got an infrastructure<br>challenge worth solving?</h2>
-        <p class="contact-sub">
-          Open to DevOps, SRE, Platform Engineering, and Cloud Infrastructure roles or consulting engagements. I usually reply within a day.
-        </p>
+    <!-- 6. CODEOFSAGAR SIGNATURE CLOSING FOOTER ("STILL SCROLLING? GOOD SIGN.") -->
+    <footer id="contact" class="site-footer container">
+      <div class="footer-cta-block reveal">
+        <span class="eyebrow-mono">STILL SCROLLING? GOOD SIGN.</span>
+        <h2>Got an infrastructure<br>challenge? <span class="serif-italic">Let’s talk.</span></h2>
+        <p>Open to DevOps, SRE, Platform Engineering & Cloud Infrastructure roles (Hyderabad / Remote / Relocation).</p>
+        <a href="mailto:kunchalaravinder93@gmail.com" class="btn-lime">kunchalaravinder93@gmail.com <span>↗</span></a>
+      </div>
 
-        <div class="contact-actions">
-          <a href="mailto:kunchalaravinder93@gmail.com" class="btn-solid large">kunchalaravinder93@gmail.com <span>↗</span></a>
+      <div class="footer-bottom-grid">
+        <div>
+          <span class="footer-col-label">NAVIGATION</span>
+          <div class="footer-links">
+            <a href="#top" class="roll-link" data-text="Home"><span>Home</span></a>
+            <a href="#work" class="roll-link" data-text="Work"><span>Work</span></a>
+            <a href="#services" class="roll-link" data-text="Services"><span>Services</span></a>
+            <a href="#about" class="roll-link" data-text="About"><span>About</span></a>
+          </div>
         </div>
 
-        <div class="social-strip">
-          <a href="https://www.linkedin.com/in/ravinder-kunchala-71661b183/" target="_blank" rel="noreferrer" class="roll-link" data-text="LinkedIn"><span>LinkedIn</span></a>
-          <a href="https://github.com/kunchalaravinder93" target="_blank" rel="noreferrer" class="roll-link" data-text="GitHub"><span>GitHub</span></a>
-          <a href="https://devops-for-beginners.blogspot.com/" target="_blank" rel="noreferrer" class="roll-link" data-text="Blog"><span>Blog</span></a>
+        <div>
+          <span class="footer-col-label">CONNECT</span>
+          <div class="footer-links">
+            <a href="https://www.linkedin.com/in/ravinder-kunchala-71661b183/" target="_blank" rel="noreferrer" class="roll-link" data-text="LinkedIn"><span>LinkedIn</span></a>
+            <a href="https://github.com/kunchalaravinder93" target="_blank" rel="noreferrer" class="roll-link" data-text="GitHub"><span>GitHub</span></a>
+            <a href="https://devops-for-beginners.blogspot.com/" target="_blank" rel="noreferrer" class="roll-link" data-text="Blogspot"><span>Blogspot</span></a>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top">
+            <span class="live-dot"></span>
+            <span>OPEN FOR OPPORTUNITIES</span>
+          </div>
+          <div class="status-time" id="footerClock">00:00:00 IST</div>
+          <div class="status-loc">Hyderabad, India · GMT +5:30</div>
         </div>
       </div>
-    </section>
+
+      <div class="footer-legal">
+        <span>© <span id="year"></span> Ravinder Kunchala. All rights reserved.</span>
+        <button id="backTop" class="back-top-btn">Back to top ↑</button>
+      </div>
+    </footer>
   </main>
 
-  <footer class="site-footer container">
-    <div class="footer-left">
-      <span>© <span id="year"></span> Ravinder Kunchala</span>
-      <span class="dot-sep">·</span>
-      <span>Hyderabad, India (GMT +5:30)</span>
-    </div>
-    <button id="backToTop" class="back-top">Back to top ↑</button>
-  </footer>
-
-  <!-- Lightweight Three.js & Lenis Smooth Scroll via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <script src="script.js"></script>
