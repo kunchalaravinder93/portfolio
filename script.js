@@ -1,30 +1,24 @@
-// 1. Dynamic Year & Live IST Clock (GMT +5:30)
+// 1. Dynamic Year & Live Hyderabad IST Clocks
 document.getElementById('year').textContent = new Date().getFullYear();
 
-function updateClock() {
-  const clockEl = document.getElementById('liveClock');
-  if (!clockEl) return;
+function updateISTClocks() {
   const now = new Date();
-  const istTime = now.toLocaleTimeString('en-IN', {
+  const timeStr = now.toLocaleTimeString('en-IN', {
     timeZone: 'Asia/Kolkata',
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false
   });
-  clockEl.textContent = `IST ${istTime}`;
+  const heroTime = document.getElementById('heroTime');
+  const footerClock = document.getElementById('footerClock');
+  if (heroTime) heroTime.textContent = `${timeStr} IST`;
+  if (footerClock) footerClock.textContent = `${timeStr} IST`;
 }
-updateClock();
-setInterval(updateClock, 1000);
+updateISTClocks();
+setInterval(updateISTClocks, 1000);
 
-// 2. Theme Toggle (Dark / Editorial Off-White)
-const themeToggle = document.getElementById('themeToggle');
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('light');
-  updateCanvasColors();
-});
-
-// 3. Lenis Smooth Scroll
+// 2. Lenis Smooth Inertia Scroll
 let lenis;
 if (typeof Lenis !== 'undefined') {
   lenis = new Lenis({
@@ -32,7 +26,6 @@ if (typeof Lenis !== 'undefined') {
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true
   });
-
   function raf(time) {
     lenis.raf(time);
     requestAnimationFrame(raf);
@@ -40,12 +33,11 @@ if (typeof Lenis !== 'undefined') {
   requestAnimationFrame(raf);
 }
 
-// Smooth anchor navigation & Back-to-top
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', (e) => {
-    const targetId = anchor.getAttribute('href');
-    if (targetId.length > 1) {
-      const target = document.querySelector(targetId);
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const id = link.getAttribute('href');
+    if (id.length > 1) {
+      const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
         lenis ? lenis.scrollTo(target) : target.scrollIntoView({ behavior: 'smooth' });
@@ -54,66 +46,80 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
-document.getElementById('backToTop').addEventListener('click', () => {
+document.getElementById('backTop').addEventListener('click', () => {
   lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// 4. IntersectionObserver Scroll Reveals
-const revealObserver = new IntersectionObserver(
+// 3. Interactive Accordion ("Specific, not vague.")
+document.querySelectorAll('.acc-trigger').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const parent = btn.parentElement;
+    const isOpen = parent.classList.contains('active');
+    document.querySelectorAll('.acc-item').forEach((item) => item.classList.remove('active'));
+    if (!isOpen) parent.classList.add('active');
+  });
+});
+
+// 4. Scroll Reveal Observer
+const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        revealObserver.unobserve(entry.target);
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.1 }
 );
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-// 5. Interactive Three.js Cloud Topology / Shader Mesh Hero
-let meshMaterial;
-function updateCanvasColors() {
-  if (!meshMaterial) return;
-  const isLight = document.body.classList.contains('light');
-  meshMaterial.color.setHex(isLight ? 0x111115 : 0xd4ff4d);
-  meshMaterial.opacity = isLight ? 0.22 : 0.28;
-}
-
-(function initHeroWebGL() {
-  const canvas = document.getElementById('heroCanvas');
+// 5. Three.js Iridescent Floating Ribbon / TorusKnot Hero Sculpture
+(function initSculpture() {
+  const canvas = document.getElementById('webglHero');
   if (!canvas || typeof THREE === 'undefined') return;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 1.8, 6.5);
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 6.2);
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
-  // Deformable Cloud Infrastructure Mesh
-  const geometry = new THREE.PlaneGeometry(16, 10, 48, 32);
-  meshMaterial = new THREE.MeshBasicMaterial({
-    color: 0xd4ff4d,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.28
+  // Iridescent metallic ribbon sculpture
+  const geometry = new THREE.TorusKnotGeometry(1.55, 0.42, 220, 36, 2, 3);
+  const material = new THREE.MeshPhysicalMaterial({
+    color: 0x16161d,
+    metalness: 0.85,
+    roughness: 0.18,
+    iridescence: 1.0,
+    iridescenceIOR: 1.35,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.12
   });
 
-  const mesh = new THREE.Mesh(geometry, meshMaterial);
-  mesh.rotation.x = -Math.PI * 0.36;
-  mesh.position.set(1.5, -0.4, 0);
-  scene.add(mesh);
+  const knot = new THREE.Mesh(geometry, material);
+  knot.position.set(1.65, 0.25, 0);
+  scene.add(knot);
 
-  const basePositions = Float32Array.from(geometry.attributes.position.array);
-  const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  // Studio Rim Lights (Lime + Electric Violet + Cool White)
+  const light1 = new THREE.PointLight(0xe6ff2a, 3.2, 20);
+  light1.position.set(4, 3, 4);
+  scene.add(light1);
 
+  const light2 = new THREE.PointLight(0x8b5cf6, 3.0, 20);
+  light2.position.set(-4, -2, 3);
+  scene.add(light2);
+
+  const light3 = new THREE.DirectionalLight(0xffffff, 1.4);
+  light3.position.set(0, 5, 5);
+  scene.add(light3);
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   window.addEventListener('mousemove', (e) => {
-    mouse.targetX = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.targetY = -(e.clientY / window.innerHeight) * 2 + 1;
+    mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.ty = -(e.clientY / window.innerHeight) * 2 + 1;
   });
 
   window.addEventListener('resize', () => {
@@ -127,24 +133,13 @@ function updateCanvasColors() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
 
-    mouse.x += (mouse.targetX - mouse.x) * 0.05;
-    mouse.y += (mouse.targetY - mouse.y) * 0.05;
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
 
-    const pos = geometry.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const ix = i * 3;
-      const x = basePositions[ix];
-      const y = basePositions[ix + 1];
+    knot.rotation.x = t * 0.22 + mouse.y * 0.45;
+    knot.rotation.y = t * 0.32 + mouse.x * 0.45;
+    knot.position.y = 0.25 + Math.sin(t * 1.1) * 0.15;
 
-      const wave =
-        Math.sin(x * 0.55 + t * 0.9 + mouse.x * 1.5) * 0.35 +
-        Math.cos(y * 0.65 + t * 0.75 + mouse.y * 1.5) * 0.35;
-
-      pos.array[ix + 2] = wave;
-    }
-    pos.needsUpdate = true;
-
-    mesh.rotation.z = mouse.x * 0.12;
     renderer.render(scene, camera);
   }
   animate();
