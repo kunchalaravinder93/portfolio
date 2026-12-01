@@ -1,234 +1,323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ravinder Kunchala - AWS DevOps Engineer Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.22.5/babel.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #1e3a8a, #6b21a8);
-            color: #1f2937;
-            min-height: 100vh;
-            margin: 0;
-            overflow-x: hidden;
-        }
-        .section-title {
-            position: relative;
-            display: inline-block;
-            font-size: 1.875rem;
-            font-weight: 600;
-            color: #1f2937;
-            margin-bottom: 1.5rem;
-        }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -0.5rem;
-            left: 0;
-            width: 50%;
-            height: 3px;
-            background: linear-gradient(to right, #3b82f6, #a855f7);
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
-        }
-        .skill-chip {
-            display: inline-block;
-            background: linear-gradient(90deg, #3b82f6, #a855f7);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 9999px;
-            margin: 0.25rem;
-            font-size: 0.875rem;
-        }
-        .contact-link {
-            color: #3b82f6;
-            transition: color 0.3s ease;
-        }
-        .contact-link:hover {
-            color: #a855f7;
-        }
-        .project-card {
-            background: #f8fafc;
-            border-left: 4px solid #3b82f6;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            border-radius: 8px;
-        }
-        #scrollToTop {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: #3b82f6;
-            color: white;
-            padding: 0.75rem;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-        }
-        @media (max-width: 768px) {
-            .card {
-                padding: 1.5rem;
-            }
-            .section-title {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ravinder Kunchala — DevOps & Cloud Engineer building automated, resilient, and cost-efficient AWS infrastructure." />
+  <title>Ravinder Kunchala — DevOps & Cloud Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-    <div id="root"></div>
-    <div id="scrollToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+<body class="dark">
+  <!-- Subtle Film Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
 
-    <script type="text/babel">
-        function Portfolio() {
-            return (
-                <div className="max-w-5xl mx-auto p-6">
-                    {/* Header */}
-                    <header className="text-center mb-12">
-                        <h1 className="text-5xl font-bold text-white">Ravinder Kunchala</h1>
-                        <h2 className="text-2xl text-gray-200 mt-2"> DevOps Engineer | Cloud Engineer</h2>
-                        <div className="mt-6 flex flex-wrap justify-center gap-4 text-gray-100">
-                            <p>📍 Hyderabad, Telangana, India</p>
-                            <p>📧 <a href="mailto:kunchalaravinder93@gmail.com" className="contact-link">kunchalaravinder93@gmail.com</a></p>
-                            <p>📱 +91 9848191683</p>
-                        </div>
-                        <div className="mt-4 flex justify-center gap-6">
-                            <a href="https://github.com/kunchalaravinder93" className="contact-link font-semibold">GitHub</a>
-                            <a href="https://www.linkedin.com/in/ravinder-kunchala-71661b183/" className="contact-link font-semibold">LinkedIn</a>
-                        </div>
-                    </header>
+  <!-- Minimal Top Header -->
+  <header class="site-header">
+    <a class="brand" href="#top">Ravinder Kunchala</a>
 
-                    {/* Professional Summary */}
-                    <section className="card">
-                        <h2 className="section-title">About Me</h2>
-                        <p className="text-gray-700">
-                            AWS DevOps Engineer with 4 years of experience designing and managing scalable, secure, and automated cloud infrastructure. Expert in AWS services (EC2, S3, RDS, Lambda, IAM, CloudFormation, ECS/EKS), CI/CD pipelines (Jenkins, GitHub Actions, CodePipeline), IaC (Terraform, CloudFormation), and container orchestration (Docker, Kubernetes). Proficient in monitoring/logging (CloudWatch, Prometheus/Grafana) and delivering cloud-native solutions in Agile environments with a focus on reliability, performance, and automation.
-                        </p>
-                    </section>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#top" class="roll-link" data-text="Home"><span>Home</span></a>
+      <a href="#work" class="roll-link" data-text="Work"><span>Work</span></a>
+      <a href="#capabilities" class="roll-link" data-text="Capabilities"><span>Capabilities</span></a>
+      <a href="#about" class="roll-link" data-text="About"><span>About</span></a>
+      <a href="#contact" class="roll-link" data-text="Contact"><span>Contact</span></a>
+    </nav>
 
-                    {/* Technical Skills */}
-                    <section className="card">
-                        <h2 className="section-title">Technical Expertise</h2>
-                        <div className="flex flex-wrap gap-2">
-                            {['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'Jenkins', 'GitHub Actions', 'GitLab CI/CD', 'Azure DevOps', 'Terraform', 'CloudFormation', 'Ansible', 'Python', 'Bash', 'PowerShell', 'Prometheus', 'Grafana', 'CloudWatch', 'Azure Monitor', 'Git', 'VPC', 'IAM', 'Security Groups'].map(skill => (
-                                <span key={skill} className="skill-chip">{skill}</span>
-                            ))}
-                        </div>
-                    </section>
+    <div class="header-right">
+      <span class="status-pill"><span class="pulse"></span> Open for roles</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐</button>
+    </div>
+  </header>
 
-                    {/* Work Experience */}
-                    <section className="card">
-                        <h2 className="section-title">Professional Experience</h2>
-                        <div className="mb-6">
-                            <h3 className="text-xl font-semibold text-gray-800">Cloud & DevOps Engineer</h3>
-                            <p className="text-gray-600">KSG PVT Limited | Remote | Jan 2024 – Present</p>
-                            <ul className="list-disc list-inside text-gray-700 mt-2">
-                                <li>Designed scalable AWS and Azure architectures, enhancing system reliability.</li>
-                                <li>Automated infrastructure with Terraform and Ansible, reducing deployment time by 40%.</li>
-                                <li>Built CI/CD pipelines for seamless application delivery.</li>
-                                <li>Optimized cloud costs by up to 25% through strategic resource management.</li>
-                                <li>Implemented monitoring with Prometheus and Grafana for proactive performance insights.</li>
-                            </ul>
-                        </div>
-                        <div className="mb-6">
-                            <h3 className="text-xl font-semibold text-gray-800">Senior Associate (DevOps Engineer)</h3>
-                            <p className="text-gray-600">Wipro | Hyderabad, Telangana | Dec 2022 – Jan 2024</p>
-                            <ul className="list-disc list-inside text-gray-700 mt-2">
-                                <li>Architected AWS infrastructure to support enterprise software development.</li>
-                                <li>Streamlined build and deployment processes, reducing errors by 35%.</li>
-                                <li>Established CI/CD pipelines with Jenkins and GitLab CI/CD.</li>
-                                <li>Monitored systems with CloudWatch and Grafana, achieving 99.9% uptime.</li>
-                                <li>Provided on-call support, resolving critical issues swiftly.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-xl font-semibold text-gray-800">Associate (DevOps Engineer)</h3>
-                            <p className="text-gray-600">Concentrix | Hyderabad, Telangana | May 2021 – Sep 2022</p>
-                            <ul className="list-disc list-inside text-gray-700 mt-2">
-                                <li>Deployed cloud applications on AWS using Terraform and Ansible.</li>
-                                <li>Automated infrastructure tasks, cutting provisioning time by 50%.</li>
-                                <li>Developed Python and Bash scripts for automation and log analysis.</li>
-                                <li>Configured monitoring tools to ensure system uptime.</li>
-                                <li>Supported CI/CD pipelines for efficient software releases.</li>
-                            </ul>
-                        </div>
-                    </section>
+  <main id="top">
+    <!-- HERO WITH REAL-TIME 3D SHADER / TOPOLOGY CANVAS -->
+    <section class="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-overlay"></div>
 
-                    {/* Projects */}
-                    <section className="card">
-                        <h2 className="section-title">Key Projects</h2>
-                        <div className="project-card">
-                            <h3 className="text-lg font-semibold text-gray-800">Java-Based E-Commerce Application</h3>
-                            <p className="text-gray-600">Developed a modular e-commerce backend using Java (Spring Boot) and Maven for build automation.</p>
-                            <p><strong>Technologies:</strong> Maven, Docker, Kubernetes, ArgoCD, MySQL, Amazon RDS</p>
-                            <p><strong>Impact:</strong> Reduced deployment time by 60% and improved system stability.</p>
-                        </div>
-                        <div className="project-card">
-                            <h3 className="text-lg font-semibold text-gray-800">Python-Based Quiz Web Application</h3>
-                            <p className="text-gray-600">Built a dynamic quiz app using Flask with real-time score tracking and responsive UI.</p>
-                            <p><strong>Technologies:</strong> Flask, Jenkins, Amazon S3</p>
-                            <p><strong>Impact:</strong> Enabled fast, reliable deployments and optimized media handling.</p>
-                        </div>
-                        <div className="project-card">
-                            <h3 className="text-lg font-semibold text-gray-800">Scalable Web Application on AWS</h3>
-                            <p className="text-gray-600">Designed and deployed a high-availability web app using EC2, ECS, RDS, and S3, managed with Terraform.</p>
-                            <p><strong>Technologies:</strong> AWS, Terraform, EC2, ECS, RDS, S3</p>
-                            <p><strong>Impact:</strong> Reduced cloud costs by 30% and improved system scalability.</p>
-                        </div>
-                    </section>
+      <div class="container hero-content">
+        <div class="hero-meta reveal">
+          <span>DEVOPS & CLOUD ENGINEER</span>
+          <span>HYDERABAD, IN · <span id="liveClock">GMT +5:30</span></span>
+        </div>
 
-                    {/* Achievements */}
-                    <section className="card">
-                        <h2 className="section-title">Achievements</h2>
-                        <ul className="list-disc list-inside text-gray-700">
-                            <li>Cut system downtime by 30% with proactive monitoring strategies.</li>
-                            <li>Ensured compliance through robust logging and documentation practices.</li>
-                            <li>Streamlined deployments, reducing time to production by 40%.</li>
-                        </ul>
-                    </section>
+        <h1 class="hero-title reveal">
+          Infrastructure<br>
+          that scales<br>
+          <span class="accent-italic">without drama.</span>
+        </h1>
 
-                    {/* Education */}
-                    <section className="card">
-                        <h2 className="section-title">Education</h2>
-                        <p className="text-gray-700">
-                            <strong>Bachelor's Degree in Electronics and Communications Engineering</strong><br />
-                            Malla Reddy College of Engineering & Technology, Hyderabad, Telangana<br />
-                            Graduated: 2016
-                        </p>
-                    </section>
+        <div class="hero-footer reveal">
+          <p class="hero-sub">
+            I design, automate, and harden AWS & Kubernetes platforms—turning fragile manual deployments into measurable, self-healing systems.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#work" class="btn-solid">Selected Work <span>↗</span></a>
+            <a href="mailto:kunchalaravinder93@gmail.com" class="btn-outline">kunchalaravinder93@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                    {/* Call to Action */}
-                    <section className="card text-center">
-                        <h2 className="section-title mx-auto">Let’s Build the Future Together</h2>
-                        <p className="text-gray-700 mb-4">I’m excited to bring my DevOps expertise to your team, driving innovation and efficiency. Let’s connect to discuss how I can contribute to your cloud and automation goals.</p>
-                        <a href="mailto:kunchalaravinder93@gmail.com" className="inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold py-3 px-6 rounded-full hover:from-blue-600 hover:to-purple-700 transition">Contact Me</a>
-                    </section>
+    <!-- INFINITE TECHNICAL MARQUEE -->
+    <section class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AWS ARCHITECTURE · TERRAFORM · KUBERNETES · CI/CD PIPELINES · DEVSECOPS · FINOPS COST OPTIMISATION · LINUX INTERNALS · OBSERVABILITY ·&nbsp;</span>
+        <span>AWS ARCHITECTURE · TERRAFORM · KUBERNETES · CI/CD PIPELINES · DEVSECOPS · FINOPS COST OPTIMISATION · LINUX INTERNALS · OBSERVABILITY ·&nbsp;</span>
+      </div>
+    </section>
 
-                    {/* Footer */}
-                    <footer className="text-center mt-12 text-gray-200">
-                        <p>© 2025 Ravinder Kunchala. All rights reserved.</p>
-                    </footer>
-                </div>
-            );
-        }
+    <!-- SELECTED WORK (CASE-STUDY EDITORIAL LAYOUT) -->
+    <section id="work" class="section container">
+      <div class="section-head reveal">
+        <span class="mono-label">01 / SELECTED WORK</span>
+        <h2>Engineering problems,<br>measured outcomes.</h2>
+      </div>
 
-        ReactDOM.createRoot(document.getElementById('root')).render(<Portfolio />);
-    </script>
+      <div class="work-list">
+        <!-- Project 01 -->
+        <article class="work-item reveal">
+          <div class="work-meta">
+            <span class="work-num">01</span>
+            <span class="work-cat">AWS · GAME INFRASTRUCTURE</span>
+          </div>
+          <div class="work-body">
+            <div class="work-title-row">
+              <h3>Multiplayer Game Infrastructure</h3>
+              <span class="work-year">1,000 CCU ARCHITECTURE</span>
+            </div>
+            <p class="work-desc">
+              Architected and benchmarked self-hosted Photon Fusion servers on AWS for a 4v4 Unity multiplayer title. Profiled vCPU, RAM, and network saturation under concurrent room loads to engineer deterministic Auto Scaling policies.
+            </p>
+            <div class="work-challenge-grid">
+              <div>
+                <span class="mini-label">CHALLENGE</span>
+                <p>Prevent tick-rate degradation during sudden player spikes without over-provisioning idle EC2 compute.</p>
+              </div>
+              <div>
+                <span class="mini-label">SOLUTION</span>
+                <p>Benchmarked sustained CPU burst limits, mapped room-per-vCPU thresholds, and modeled 1,000 CCU scaling tiers.</p>
+              </div>
+            </div>
+            <div class="chip-row">
+              <span>AWS EC2</span><span>Auto Scaling</span><span>Linux</span><span>Photon Fusion</span><span>Unity</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="work-item reveal">
+          <div class="work-meta">
+            <span class="work-num">02</span>
+            <span class="work-cat">FINOPS · CLOUD COST</span>
+          </div>
+          <div class="work-body">
+            <div class="work-title-row">
+              <h3>AWS Cost Optimisation Audit</h3>
+              <span class="work-metric">~35–40% Savings Identified*</span>
+            </div>
+            <p class="work-desc">
+              Audited compute, storage, and scheduling utilisation patterns to eliminate idle spend via EC2 right-sizing, Spot instance mixing, Savings Plans, and automated off-hours resource cleanup.
+            </p>
+            <div class="chip-row">
+              <span>AWS Cost Explorer</span><span>EC2 Spot</span><span>Savings Plans</span><span>CloudWatch</span><span>FinOps</span>
+            </div>
+            <small class="footnote">*Workload-dependent estimate; validated against actual usage and billing metrics.</small>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="work-item reveal">
+          <div class="work-meta">
+            <span class="work-num">03</span>
+            <span class="work-cat">DEVSECOPS · CI/CD</span>
+          </div>
+          <div class="work-body">
+            <div class="work-title-row">
+              <h3>Automated DevSecOps Platform</h3>
+              <span class="work-year">SHIFT-LEFT SECURITY</span>
+            </div>
+            <p class="work-desc">
+              Built an end-to-end delivery pipeline enforcing static code analysis, container image hardening, and dynamic vulnerability scanning before production promotion.
+            </p>
+            <div class="chip-row">
+              <span>Jenkins</span><span>Docker</span><span>SonarQube</span><span>OWASP ZAP</span><span>GitHub Actions</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="work-item reveal">
+          <div class="work-meta">
+            <span class="work-num">04</span>
+            <span class="work-cat">FULL STACK · HACKATHON WINNER</span>
+          </div>
+          <div class="work-body">
+            <div class="work-title-row">
+              <h3>What’s Next — Career Decision Engine</h3>
+              <span class="work-metric">🥈 2nd Place · Naresh IT</span>
+            </div>
+            <p class="work-desc">
+              Interactive career guidance platform helping students after 10th and 12th navigate academic streams, entrance exams, required skills, and career roadmaps.
+            </p>
+            <div class="work-links-row">
+              <a href="https://careertownvercel.vercel.app/" target="_blank" rel="noreferrer" class="inline-cta">Visit live demo ↗</a>
+              <a href="https://lnkd.in/p/dzs9gPXF" target="_blank" rel="noreferrer" class="inline-cta muted">Hackathon showcase ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES ("SPECIFIC, NOT VAGUE" NUMBERED ACCORDION/GRID) -->
+    <section id="capabilities" class="section container">
+      <div class="section-head reveal">
+        <span class="mono-label">02 / CAPABILITIES</span>
+        <h2>Specific, not vague.</h2>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-card reveal">
+          <span class="cap-step">01</span>
+          <h3>Cloud & Infrastructure</h3>
+          <p>Multi-AZ AWS architectures designed around high availability, least-privilege IAM, private VPC networking, and predictable unit economics.</p>
+          <div class="cap-stack">AWS · EC2 · VPC · IAM · Route 53 · RDS · ALB · Auto Scaling</div>
+        </div>
+
+        <div class="cap-card reveal">
+          <span class="cap-step">02</span>
+          <h3>DevOps & IaC Automation</h3>
+          <p>Zero-touch provisioning and repeatable CI/CD pipelines so infrastructure changes are versioned, peer-reviewed, and reversible.</p>
+          <div class="cap-stack">Terraform · CloudFormation · Ansible · Jenkins · GitHub Actions · GitLab CI · Bash</div>
+        </div>
+
+        <div class="cap-card reveal">
+          <span class="cap-step">03</span>
+          <h3>Kubernetes & Containers</h3>
+          <p>Production workload orchestration on EKS—covering RBAC, StatefulSets, persistent storage, and GitOps continuous delivery.</p>
+          <div class="cap-stack">Kubernetes · EKS · Docker · ArgoCD · RBAC · PV/PVC · StatefulSets</div>
+        </div>
+
+        <div class="cap-card reveal">
+          <span class="cap-step">04</span>
+          <h3>Observability & SRE</h3>
+          <p>Actionable alerting, centralized log pipelines, and Linux kernel/network troubleshooting to cut Mean Time to Recovery (MTTR).</p>
+          <div class="cap-stack">Prometheus · Grafana · CloudWatch · Datadog · ELK/EFK · Splunk · Linux</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT, EXPERIENCE TIMELINE & CERTIFICATIONS -->
+    <section id="about" class="section container">
+      <div class="section-head reveal">
+        <span class="mono-label">03 / EXPERIENCE & CREDENTIALS</span>
+        <h2>Measure first.<br>Automate what repeats.</h2>
+      </div>
+
+      <div class="about-split">
+        <div class="about-bio reveal">
+          <p>
+            Based in <strong>Hyderabad, India</strong> (open to remote & relocation), I’ve spent over 6 years across enterprise operations, cloud engineering, and independent DevOps consulting.
+          </p>
+          <p>
+            I also write practical infrastructure guides on <a href="https://devops-for-beginners.blogspot.com/" target="_blank" rel="noreferrer" class="text-link">DevOps for Beginners ↗</a> to help engineers master Linux, AWS, and troubleshooting fundamentals.
+          </p>
+
+          <div class="certs-box">
+            <span class="mini-label">VERIFIED HANDS-ON LABS · KODEKLOUD</span>
+            <ul class="cert-list">
+              <li>
+                <a href="https://lnkd.in/p/d4Grt5w9" target="_blank" rel="noreferrer">
+                  <span>100 Days of Cloud — AWS</span><span>↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://lnkd.in/p/dBZ6SZa8" target="_blank" rel="noreferrer">
+                  <span>Build Your Own Video Streaming Platform on AWS (S3 & HLS)</span><span>↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/ravinder-kunchala-71661b183/" target="_blank" rel="noreferrer">
+                  <span>Real-Time Serverless Chat App (Lambda, WebSockets, DynamoDB)</span><span>↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="tl-row">
+            <span class="tl-date">JAN 2024 — PRESENT</span>
+            <div>
+              <h4>Freelance DevOps & Cloud Consultant</h4>
+              <p>AWS architecture, CI/CD automation, Linux hardening, FinOps cost optimisation & production support.</p>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <span class="tl-date">DEC 2022 — JAN 2024</span>
+            <div>
+              <h4>Cloud & DevOps Engineer · Wipro</h4>
+              <p>AWS infrastructure management, Jenkins & GitHub Actions pipelines, Docker, DR drills & monitoring.</p>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <span class="tl-date">MAY 2021 — SEP 2022</span>
+            <div>
+              <h4>Cloud Engineer · Concentrix</h4>
+              <p>Cloud infrastructure operations, release automation, and high-availability production environments.</p>
+            </div>
+          </div>
+
+          <div class="tl-row">
+            <span class="tl-date">APR 2017 — AUG 2018</span>
+            <div>
+              <h4>Senior Associate · Wipro</h4>
+              <p>Enterprise technical support, root-cause diagnostics, and SLA-driven incident resolution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVERSION FOOTER CTA (CODEOFSAGAR SIGNATURE CLOSER) -->
+    <section id="contact" class="section container contact-section">
+      <div class="contact-card reveal">
+        <span class="mono-label">STILL SCROLLING? GOOD SIGN.</span>
+        <h2>Got an infrastructure<br>challenge worth solving?</h2>
+        <p class="contact-sub">
+          Open to DevOps, SRE, Platform Engineering, and Cloud Infrastructure roles or consulting engagements. I usually reply within a day.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:kunchalaravinder93@gmail.com" class="btn-solid large">kunchalaravinder93@gmail.com <span>↗</span></a>
+        </div>
+
+        <div class="social-strip">
+          <a href="https://www.linkedin.com/in/ravinder-kunchala-71661b183/" target="_blank" rel="noreferrer" class="roll-link" data-text="LinkedIn"><span>LinkedIn</span></a>
+          <a href="https://github.com/kunchalaravinder93" target="_blank" rel="noreferrer" class="roll-link" data-text="GitHub"><span>GitHub</span></a>
+          <a href="https://devops-for-beginners.blogspot.com/" target="_blank" rel="noreferrer" class="roll-link" data-text="Blog"><span>Blog</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-left">
+      <span>© <span id="year"></span> Ravinder Kunchala</span>
+      <span class="dot-sep">·</span>
+      <span>Hyderabad, India (GMT +5:30)</span>
+    </div>
+    <button id="backToTop" class="back-top">Back to top ↑</button>
+  </footer>
+
+  <!-- Lightweight Three.js & Lenis Smooth Scroll via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
