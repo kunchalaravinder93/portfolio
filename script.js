@@ -337,12 +337,17 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         new THREE.Vector3(-0.45, -0.11, 0),
         new THREE.Vector3(0.05, -0.04, 0)
       ]);
-      group.add(new THREE.Mesh(new THREE.TubeGeometry(armCurve, 40, 0.305, 20, false), stoneMat));
+      group.add(new THREE.Mesh(new THREE.TubeGeometry(armCurve, 40, 0.29, 20, false), stoneMat));
 
-      const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), stoneMat);
-      wrist.scale.set(1.25, 0.85, 0.96);
+      const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.30, 20, 16), stoneMat);
+      wrist.scale.set(1.28, 0.86, 0.96);
       wrist.position.set(-0.46, -0.10, 0);
       group.add(wrist);
+
+      const palmJoin = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 16), stoneMat);
+      palmJoin.scale.set(1.2, 0.78, 0.92);
+      palmJoin.position.set(-0.30, -0.06, 0);
+      group.add(palmJoin);
 
       const palm = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 18), stoneMat);
       palm.scale.set(1.3, 0.68, 0.9);
@@ -938,7 +943,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       const showHeroEnv = secHero && secHero.getBoundingClientRect().bottom > 0;
       heroEnvGroup.visible = Boolean(showHeroEnv);
       if (showHeroEnv) {
-        const spread = Math.min(1, h.p * 3.4) * 3.8;
+        const spread = Math.min(1, h.p * 3.8) * 4.4;
         leftHand.position.set(-1.55 - spread, -0.35 - h.p * 0.8, 0);
         rightHand.position.set(1.95 + spread, 1.35 + h.p * 0.6, -0.35);
       }
@@ -978,10 +983,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         // 1) HERO: Sitting on left hand's extended index finger typing on laptop!
         poseMode = 'sit';
         heroLaptop.visible = true;
-        targetPos.set(-0.56, -0.02, 0.2);
+        targetPos.set(-0.56, 0.02, 0.2);
         targetRotY = 0.42 + mouse.x * 0.08;
         targetScale = 0.96;
-        heroLaptop.position.set(-0.36, 0.54, 0.52);
+        heroLaptop.position.set(-0.36, 0.58, 0.52);
         heroLaptop.rotation.set(0.08, 0.42 + mouse.x * 0.08 + Math.PI, 0);
       } else if (h.inView && h.p >= 0.30 && h.p < 0.72) {
         // 2) SKY PUSH: Pushing floating desk shelf horizontally across "RAVINDER KUNCHALA"!
@@ -1063,12 +1068,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         // 8) ROCK SERVICES ("Things I Do For You"): Sitting cleanly on 3D mossy boulder bottom-left!
         poseMode = 'sit';
         boulderRock.visible = true;
-        boulderRock.position.set(-1.62, 0.05, 0.15);
+        boulderRock.position.set(-1.62, 0.14, 0.15);
         heroLaptop.visible = true;
-        targetPos.set(-1.60, -0.1, 0.25);
+        targetPos.set(-1.60, -0.14, 0.25);
         targetRotY = 0.52;
         targetScale = 0.94;
-        heroLaptop.position.set(-1.38, 0.46, 0.55);
+        heroLaptop.position.set(-1.38, 0.42, 0.55);
         heroLaptop.rotation.set(0.08, 0.52 + Math.PI, 0);
       } else if (cr.inView) {
         // 9) CRAFT SKETCHING DESK ("Where Code Meets Art.")
@@ -1100,7 +1105,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
           else if (poseMode === 'push') applyPushOffsets();
 
           const jumpDist = avatarRoot.position.distanceTo(targetPos);
-          const posAlpha = jumpDist > 1.1 && poseMode === 'sit' ? 0.48 : 0.22;
+          const posAlpha = jumpDist > 1.1 ? 0.5 : 0.24;
           avatarRoot.position.lerp(targetPos, posAlpha);
           avatarRoot.rotation.y += (targetRotY - avatarRoot.rotation.y) * posAlpha;
           avatarRoot.rotation.x += (targetRotX - avatarRoot.rotation.x) * posAlpha;
